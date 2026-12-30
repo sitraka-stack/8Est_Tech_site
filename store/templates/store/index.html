@@ -493,11 +493,12 @@
       <div class="container py-lg-2">
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-6">
-            <div class="spotlight-frame text-center">
-              {% if hero_product.image %}
-              <img src="{{ hero_product.image.url }}" alt="{{ hero_product.name }}" loading="lazy">
-              {% endif %}
-            </div>
+            <!-- Spotlight -->
+          <div class="spotlight-frame text-center">
+            {% if hero_product.display_image_url %}
+            <img src="{{ hero_product.display_image_url }}" alt="{{ hero_product.name }}">
+            {% endif %}
+          </div>
           </div>
           <div class="col-lg-6">
             <span class="bestseller-label">Best-seller</span>
@@ -587,15 +588,21 @@
             <div class="swiper-wrapper">
               {% for item in products|dictsortreversed:"is_featured" %}
               <div class="swiper-slide">
-                <article class="product-item {% if item.price == 15999 %}is-spotlight{% endif %}">
+                <article class="product-item {% if item.price == 15999 or item.price == 15000 %}is-spotlight{% endif %}">
+                  {% if item.display_image_url %}
                   <div class="product-image-wrap">
-                    {% if item.image %}
-                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="product-image" loading="lazy">
-                    {% endif %}
+                    <img
+                      src="{{ item.display_image_url }}"
+                      alt="{{ item.name }}"
+                      class="product-image"
+                      loading="lazy"
+                      onerror="this.closest('.product-image-wrap').style.display='none';"
+                    >
                   </div>
+                  {% endif %}
 
                   <div class="product-content">
-                    {% if item.price == 15999 or item.is_featured %}
+                    {% if item.price == 15999 or item.price == 15000 or item.is_featured %}
                     <span class="bestseller-label">Best-seller</span>
                     {% endif %}
                     {% if item.badge %}
@@ -690,10 +697,7 @@
           <p class="small text-muted mb-0">Above the Ordinary — Antananarivo</p>
         </div>
         <div class="col-md-auto d-flex flex-wrap gap-4 align-items-center">
-          <a href="{{ wa }}" target="_blank" rel="noopener" class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"></use></svg>
-            +261 34 14 304 22 
-          </a>
+          
           <a href="tel:+261341430422"
             class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -707,6 +711,10 @@
                   <use href="#phone"></use>
               </svg>
               +261 37 82 237 43
+          </a>
+          <a href="{{ wa }}" target="_blank" rel="noopener" class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp"></use></svg>
+            +261 34 14 304 22 
           </a>
           <a href="https://www.facebook.com/share/1MivJhkE8p/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
             class="text-dark text-decoration-none d-inline-flex align-items-center gap-2">
